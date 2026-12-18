@@ -42,7 +42,6 @@
     { name: "Gå ut med søpla", icon: "trash", amountKr: 10, type: "repeat" },
     { name: "Dekke på bordet", icon: "table", amountKr: 10, type: "repeat" },
     { name: "Rydde gangen", icon: "broom", amountKr: 20, type: "once" },
-    { name: "Brette egne klær", icon: "shirt", amountKr: 15, type: "once" },
     { name: "Hjelpe til med middag", icon: "pot", amountKr: 20, type: "repeat" },
   ];
 
