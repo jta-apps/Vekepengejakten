@@ -1,4 +1,4 @@
-const CACHE = "vekepengejakten-v9";
+const CACHE = "vekepengejakten-v12";
 const ASSETS = [
   "./",
   "./index.html",
