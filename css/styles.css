@@ -508,8 +508,13 @@ img { display: block; }
   display: grid;
   place-items: center;
   border-radius: 18px;
-  background: #101628;
-  box-shadow: inset 0 0 0 2.5px var(--badge, #8b7cff), 0 0 7px var(--glow, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--badge, #8b7cff) 42%, #15203a), #101628 74%);
+  box-shadow:
+    inset 0 0 0 2.5px var(--badge, #8b7cff),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 12px var(--glow, transparent);
   font-size: 26px;
   color: #fff;
 }
@@ -521,7 +526,10 @@ img { display: block; }
   height: 26px;
   border-radius: 8px;
   flex: 0 0 auto;
-  box-shadow: inset 0 0 0 1.5px var(--badge, #8b7cff), 0 0 5px var(--glow, transparent);
+  box-shadow:
+    inset 0 0 0 1.5px var(--badge, #8b7cff),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 0 6px var(--glow, transparent);
 }
 
 .task-emoji.mini svg { width: 84%; height: 84%; }
@@ -933,15 +941,24 @@ img { display: block; }
   border-radius: 14px;
   display: grid;
   place-items: center;
-  background: #101628;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0) 46%),
+    radial-gradient(circle at 50% 28%, color-mix(in srgb, var(--badge, #8b7cff) 42%, #15203a), #101628 74%);
   color: #fff;
-  box-shadow: inset 0 0 0 2.5px var(--badge, #8b7cff), 0 0 7px var(--glow, transparent);
+  box-shadow:
+    inset 0 0 0 2.5px var(--badge, #8b7cff),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 12px var(--glow, transparent);
 }
 
 .icon-choice svg { width: 34px; height: 34px; display: block; }
 
 .icon-choice.is-on {
-  box-shadow: inset 0 0 0 2.5px var(--badge, #8b7cff), 0 0 0 2px var(--gold), 0 0 8px var(--glow, transparent);
+  box-shadow:
+    inset 0 0 0 2.5px var(--badge, #8b7cff),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 0 2px var(--gold),
+    0 0 10px var(--glow, transparent);
 }
 
 .pin-pad {
