@@ -115,6 +115,15 @@
       svg: svg(`<rect x="10.7" y="1.8" width="2.6" height="11" rx="1.2" fill="#fff"/><path fill="#fff" d="M4.8 12.6h14.4l-2 8H6.8z"/>`),
     },
     {
+      id: "bike",
+      label: "Sykkel",
+      emoji: "🚲",
+      color: "#22d3ee",
+      glow: "rgba(34,211,238,0.5)",
+      aliases: ["🚴"],
+      svg: svg(`<circle cx="6.3" cy="16.3" r="3.7" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="17.7" cy="16.3" r="3.7" fill="none" stroke="#fff" stroke-width="2.15"/><circle cx="6.3" cy="16.3" r="1.05" fill="#fff"/><circle cx="17.7" cy="16.3" r="1.05" fill="#fff"/><path fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.3 16.3 10.5 8.7h3.8l3.4 7.6M10.5 8.7 13.4 16.3H6.3"/><path fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" d="M14.3 8.7 16.2 5.4h2.5"/><path fill="#fff" d="M8.6 7.5h3.4l-.35 1.55H8.3z"/>`),
+    },
+    {
       id: "car",
       label: "Bil",
       emoji: "🚗",
@@ -131,6 +140,15 @@
       glow: "rgba(52,211,153,0.45)",
       aliases: ["♻"],
       svg: svg(`<rect x="4.2" y="3.4" width="2.5" height="2.4" rx="0.5" fill="#fff"/><path fill="#fff" d="M3.6 6.2h3.7l.7 2H2.9z"/><rect x="2.8" y="8" width="5.3" height="11.6" rx="1.4" fill="#fff"/><rect x="3.6" y="11.2" width="3.7" height="1.3" fill="${hole}"/><rect x="14.2" y="2.2" width="2.7" height="2.6" rx="0.5" fill="#fff"/><path fill="#fff" d="M13.4 5.2h4.3l.8 2.2h-5.9z"/><rect x="12.6" y="7.2" width="5.9" height="12.4" rx="1.5" fill="#fff"/><rect x="13.5" y="10.6" width="4.1" height="1.3" fill="${hole}"/>`),
+    },
+    {
+      id: "backpack",
+      label: "Ryggsekk",
+      emoji: "🎒",
+      color: "#fb7185",
+      glow: "rgba(251,113,133,0.5)",
+      aliases: [],
+      svg: svg(`<path fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" d="M9.1 6.4V5.2a2.9 2.9 0 0 1 5.8 0v1.2"/><path fill="#fff" d="M4.4 9.4h1.8v7.4H4.6A1.2 1.2 0 0 1 3.4 15.6v-5a1.2 1.2 0 0 1 1-1.2z"/><path fill="#fff" d="M17.8 9.4h1.8a1.2 1.2 0 0 1 1 1.2v5a1.2 1.2 0 0 1-1.2 1.2h-1.6V9.4z"/><path fill="#fff" d="M6.1 8.2c0-1.4 1.1-2.5 2.5-2.5h6.8c1.4 0 2.5 1.1 2.5 2.5v10.2c0 1.5-1.2 2.8-2.8 2.8H8.9c-1.6 0-2.8-1.3-2.8-2.8V8.2z"/><rect x="8.2" y="12.5" width="7.6" height="5.4" rx="1.4" fill="${hole}"/><rect x="10.6" y="14.2" width="2.8" height="1.6" rx="0.6" fill="#fff"/>`),
     },
     {
       id: "bag",
