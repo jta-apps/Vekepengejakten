@@ -541,7 +541,7 @@ img { display: block; }
 }
 
 .task-days {
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
 }
 
 .day-row {
@@ -854,7 +854,7 @@ img { display: block; }
 
 .parent-task {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-columns: 58px minmax(0, 1fr) auto;
   gap: 16px;
   align-items: center;
   padding: 10px 0;
