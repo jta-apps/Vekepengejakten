@@ -36,7 +36,6 @@
   const DEFAULT_PROFILE_NAME = "Spiller 1";
   const DEFAULT_TASKS = [
     { name: "Rydde rommet", icon: "bed", amountKr: 25, type: "once" },
-    { name: "Ta ut av oppvaskmaskinen", icon: "dishes", amountKr: 15, type: "repeat" },
     { name: "Gå ut med søpla", icon: "trash", amountKr: 10, type: "repeat" },
     { name: "Dekke på bordet", icon: "table", amountKr: 10, type: "repeat" },
     { name: "Rydde gangen", icon: "broom", amountKr: 20, type: "once" },
