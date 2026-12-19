@@ -1346,6 +1346,24 @@ img { display: block; }
   }
 }
 
+@media (max-width: 520px) {
+  .brand { gap: 8px; }
+  .brand-kicker { display: none; }
+  .brand h1 { font-size: 18px; line-height: 1.1; }
+  .brand-mark { width: 36px; height: 36px; border-radius: 11px; }
+  .top-actions { gap: 8px; }
+  .sound-btn { width: 44px; height: 44px; }
+  .sound-btn svg { width: 22px; height: 22px; }
+  .avatar-btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+  .avatar-label { display: none; }
+  .avatar-face { width: 30px; height: 30px; font-size: 18px; }
+}
+
 @media (max-width: 700px) {
   html, body { font-size: 16px; }
   .brand h1 { font-size: 24px; }
