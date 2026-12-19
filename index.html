@@ -26,6 +26,12 @@
           <h1>Vekepengejakten</h1>
         </div>
       </div>
+      <nav class="tabs" aria-label="Hovedmeny">
+        <button type="button" class="tab is-active" data-view="week">Uke</button>
+        <button type="button" class="tab" data-view="stats">Statistikk</button>
+        <button type="button" class="tab" data-view="savings">Sparemål</button>
+        <button type="button" class="tab" data-view="parent">Foreldre</button>
+      </nav>
       <div class="top-actions">
         <p class="offline-chip" id="offline-note" hidden>Uten nett · lagres på iPaden</p>
         <button type="button" class="sound-btn" id="sound-btn" aria-pressed="true" aria-label="Lyd på">
@@ -44,13 +50,6 @@
     </header>
 
     <main class="main" id="main"></main>
-
-    <nav class="tabs" aria-label="Hovedmeny">
-      <button type="button" class="tab is-active" data-view="week">Uke</button>
-      <button type="button" class="tab" data-view="stats">Statistikk</button>
-      <button type="button" class="tab" data-view="savings">Sparemål</button>
-      <button type="button" class="tab" data-view="parent">Foreldre</button>
-    </nav>
   </div>
 
   <div class="overlay" id="overlay" hidden></div>
