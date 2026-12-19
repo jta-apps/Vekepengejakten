@@ -19,7 +19,7 @@
   const LEGACY_BACKUP_APP = "ukepengejakten";
   const BACKUP_VERSION = 2;
   const DEFAULT_PIN = "1234";
-  const AVATARS = ["🕹️", "🦊", "🚀", "⚡", "🐉", "🤖", "⚽", "🛡️"];
+  const AVATARS = ["🕹️", "🦊", "🚀", "⚡", "🐉", "🤖", "⚽", "🛡️", "🦖", "🦈", "🐼", "🦁", "👾", "🏆", "🚲", "🌟"];
   const DEFAULT_AVATAR = AVATARS[0];
   const WEEKDAY_LABELS = ["M", "T", "O", "T", "F", "L", "S"];
   const WEEKDAY_NAMES = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
@@ -750,6 +750,21 @@
     return { ok: true, task };
   }
 
+  function moveTask(state, taskId, delta) {
+    const tasks = (activeProfile(state) && activeProfile(state).tasks) || [];
+    const index = tasks.findIndex((task) => task.id === taskId);
+    if (index < 0) return { ok: false, error: "Fant ikke oppgaven." };
+    const step = Number(delta);
+    if (step !== -1 && step !== 1) return { ok: false, error: "Ugyldig flytting." };
+    const next = index + step;
+    if (next < 0 || next >= tasks.length) {
+      return { ok: false, error: "Oppgaven kan ikke flyttes lenger." };
+    }
+    const [task] = tasks.splice(index, 1);
+    tasks.splice(next, 0, task);
+    return { ok: true, task, index: next };
+  }
+
   function changePin(state, currentPin, newPin) {
     if (!verifyPin(state, currentPin)) return { ok: false, error: "Feil nåværende kode." };
     if (!isValidPin(newPin)) return { ok: false, error: "Ny kode må være fire siffer." };
@@ -960,6 +975,7 @@
     addTask,
     updateTask,
     archiveTask,
+    moveTask,
     changePin,
     setAvatar,
     updateSavings,
