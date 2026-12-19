@@ -22,6 +22,7 @@
     showTaskForm: false,
     showEmptyMonths: false,
     profileOpen: false,
+    profileNameDraft: null,
     showProfileForm: false,
     renamingProfileId: null,
     toastTimer: null,
@@ -272,12 +273,19 @@
     }
   }
 
+  function profileNameValue() {
+    const current = profile();
+    if (ui.profileNameDraft !== null) return ui.profileNameDraft;
+    return (current && current.name) || "";
+  }
+
   function renderProfilePop() {
     const pop = document.getElementById("profile-pop");
     if (!pop) return;
     if (!ui.profileOpen) {
       pop.hidden = true;
       pop.innerHTML = "";
+      ui.profileNameDraft = null;
       return;
     }
     const current = profile();
@@ -288,14 +296,21 @@
              <span aria-hidden="true">${item.avatar}</span>
              <span>${escapeHtml(item.name)}</span>
            </button>`).join("")}</div>`
-      : `<p class="pop-current">${current.avatar} ${escapeHtml(current.name)}</p>`;
+      : "";
     const choices = core.AVATARS.map((avatar) => `
-      <button type="button" class="avatar-choice${avatar === current.avatar ? " is-on" : ""}" data-avatar="${avatar}" aria-label="Velg ${avatar}">${avatar}</button>
+      <button type="button" class="avatar-choice${avatar === current.avatar ? " is-on" : ""}" data-avatar="${avatar}" aria-label="Velg figur ${avatar}" aria-pressed="${avatar === current.avatar ? "true" : "false"}">${avatar}</button>
     `).join("");
     pop.hidden = false;
     pop.innerHTML = `
       ${switches}
-      <p class="mini-kicker">Figur for ${escapeHtml(current.name)}</p>
+      <form class="profile-name-form" id="profile-name-form">
+        <label for="profile-name-input">Navn</label>
+        <div class="profile-name-row">
+          <input id="profile-name-input" name="name" maxlength="24" value="${escapeHtml(profileNameValue())}" autocomplete="off" required>
+          <button type="submit" class="soft-btn">Lagre</button>
+        </div>
+      </form>
+      <p class="mini-kicker">Velg figur</p>
       <div class="avatar-grid">${choices}</div>
     `;
   }
@@ -334,6 +349,11 @@
           : "Flere ganger i uka";
       const archived = task.archived ? " · arkivert" : "";
       const todayWeekday = new Date().getDay() === 0 ? 7 : new Date().getDay();
+      const selectedDays = task.type === "repeat" ? core.selectedWeekdays(state, key, task.id) : null;
+      const dayCount = selectedDays ? selectedDays.size : 0;
+      const earnBadge = task.type === "repeat" && dayCount >= 1
+        ? `<span class="task-earn">${dayCount} ${dayCount === 1 ? "dag" : "dager"} · ${earned} kr</span>`
+        : "";
 
       if (task.type === "once") {
         return `
@@ -350,7 +370,7 @@
           </article>`;
       }
 
-      const selected = core.selectedWeekdays(state, key, task.id);
+      const selected = selectedDays;
       const days = core.WEEKDAY_LABELS.map((label, index) => {
         const weekday = index + 1;
         const on = selected.has(weekday);
@@ -364,7 +384,7 @@
           ${choreIcon(task)}
           <div>
             <h3>${escapeHtml(task.name)}</h3>
-            <p>${meta}${archived}${earned ? ` · ${earned} kr denne uka` : ""}</p>
+            <p>${meta}${archived}${earnBadge ? ` ${earnBadge}` : ""}</p>
           </div>
           <div class="price">${money(price)}</div>
           <div class="day-row" role="group" aria-label="Ukedager for ${escapeHtml(task.name)}">${days}</div>
@@ -735,8 +755,13 @@
       return;
     }
 
-    const tasks = profile().tasks.map((task) => `
+    const taskList = profile().tasks;
+    const tasks = taskList.map((task, index) => `
       <div class="parent-task">
+        <div class="task-order">
+          <button type="button" class="order-btn" data-move-task="${task.id}" data-move-dir="-1" aria-label="Flytt ${escapeHtml(task.name)} opp" ${index === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="order-btn" data-move-task="${task.id}" data-move-dir="1" aria-label="Flytt ${escapeHtml(task.name)} ned" ${index === taskList.length - 1 ? "disabled" : ""}>↓</button>
+        </div>
         ${choreIcon(task)}
         <div>
           <strong>${escapeHtml(task.name)}</strong>
@@ -1014,6 +1039,17 @@
       showToast(hide ? "Oppgaven er skjult" : "Oppgaven vises igjen");
       return;
     }
+    const moveBtn = event.target.closest("[data-move-task]");
+    if (moveBtn && !moveBtn.disabled) {
+      const result = core.moveTask(state, moveBtn.dataset.moveTask, Number(moveBtn.dataset.moveDir));
+      if (!result.ok) {
+        showToast(result.error);
+        return;
+      }
+      persist();
+      render();
+      return;
+    }
     if (event.target.closest("[data-export]")) {
       const blob = new Blob([core.exportBackupJson(state)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -1142,6 +1178,7 @@
   avatarBtn.addEventListener("click", (event) => {
     event.stopPropagation();
     ui.profileOpen = !ui.profileOpen;
+    if (!ui.profileOpen) ui.profileNameDraft = null;
     renderProfilePop();
     syncAvatar();
   });
@@ -1155,6 +1192,7 @@
         return;
       }
       persist();
+      ui.profileNameDraft = null;
       render();
       return;
     }
@@ -1166,10 +1204,31 @@
     render();
     showToast("Figuren er lagret");
   });
+  document.getElementById("profile-pop").addEventListener("input", (event) => {
+    if (event.target && event.target.id === "profile-name-input") {
+      ui.profileNameDraft = event.target.value;
+    }
+  });
+  document.getElementById("profile-pop").addEventListener("submit", (event) => {
+    if (event.target.id !== "profile-name-form") return;
+    event.preventDefault();
+    event.stopPropagation();
+    const data = new FormData(event.target);
+    const result = core.renameProfile(state, profile().id, data.get("name"));
+    if (!result.ok) {
+      showToast(result.error);
+      return;
+    }
+    persist();
+    ui.profileNameDraft = null;
+    render();
+    showToast("Navnet er lagret");
+  });
   document.addEventListener("click", (event) => {
     if (!ui.profileOpen) return;
     if (event.target.closest("#profile-pop") || event.target.closest("#avatar-btn")) return;
     ui.profileOpen = false;
+    ui.profileNameDraft = null;
     renderProfilePop();
     syncAvatar();
   });
