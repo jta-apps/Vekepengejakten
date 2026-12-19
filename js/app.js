@@ -221,7 +221,7 @@
       window.setTimeout(() => floater.remove(), 950);
     }
 
-    const colors = ["#ffd15a", "#3dffc2", "#8b7cff", "#6aa8ff", "#2ee6d6"];
+    const colors = ["#ffd15a", "#e4c56a", "#c9b27a", "#9aabc8", "#d4a32a"];
     const count = opts.big ? 22 : 12;
     for (let i = 0; i < count; i += 1) {
       const bit = document.createElement("span");
@@ -493,7 +493,7 @@
         ? `<rect x="${x}" y="${baseY - earnedH}" width="${barW}" height="${earnedH}" rx="4" fill="#ffd15a"></rect>`
         : "";
       const paid = paidH
-        ? `<rect x="${x + barW + 4}" y="${baseY - paidH}" width="${barW}" height="${paidH}" rx="4" fill="#2ee6d6"></rect>`
+        ? `<rect x="${x + barW + 4}" y="${baseY - paidH}" width="${barW}" height="${paidH}" rx="4" fill="#8aa0c4"></rect>`
         : "";
       let labelY = baseY - Math.max(earnedH, paidH) - 8;
       const labels = [];
@@ -502,7 +502,7 @@
         labelY -= 14;
       }
       if (month.transferredKr) {
-        labels.push(`<text x="${cx}" y="${labelY}" text-anchor="middle" font-size="12" font-weight="700" fill="#2ee6d6">${month.transferredKr} kr</text>`);
+        labels.push(`<text x="${cx}" y="${labelY}" text-anchor="middle" font-size="12" font-weight="700" fill="#8aa0c4">${month.transferredKr} kr</text>`);
       }
       return `
         ${earned}${paid}
