@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="nb">
+<html lang="nn">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#12182c">
-  <meta name="description" content="Vekepengejakten hjelper med å holde styr på gjøremål hjemme og ukepenger.">
+  <meta name="description" content="Vekepengejakten hjelper med å halde styr på gjeremål heime og vekepengar.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -15,6 +15,11 @@
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="stylesheet" href="./css/styles.css">
+  <script>
+    if (window.navigator.standalone === true || window.matchMedia("(display-mode: standalone)").matches) {
+      document.documentElement.classList.add("is-standalone");
+    }
+  </script>
 </head>
 <body>
   <div class="app" id="app">
@@ -22,18 +27,18 @@
       <div class="brand">
         <img class="brand-mark" src="./icons/icon.svg" alt="" width="44" height="44">
         <div>
-          <p class="brand-kicker">Gjøremål og ukepenger</p>
+          <p class="brand-kicker">Gjeremål og vekepengar</p>
           <h1>Vekepengejakten</h1>
         </div>
       </div>
-      <nav class="tabs" aria-label="Hovedmeny">
-        <button type="button" class="tab is-active" data-view="week">Uke</button>
+      <nav class="tabs" aria-label="Hovudmeny">
+        <button type="button" class="tab is-active" data-view="week">Veke</button>
         <button type="button" class="tab" data-view="stats">Statistikk</button>
         <button type="button" class="tab" data-view="savings">Sparemål</button>
         <button type="button" class="tab" data-view="parent">Foreldre</button>
       </nav>
       <div class="top-actions">
-        <p class="offline-chip" id="offline-note" hidden>Uten nett · lagres på iPaden</p>
+        <p class="offline-chip" id="offline-note" hidden>Utan nett · blir lagra på iPaden</p>
         <button type="button" class="sound-btn" id="sound-btn" aria-pressed="true" aria-label="Lyd på">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path fill="currentColor" d="M4 9.5h3.2L12 5v14l-4.8-4.5H4z"></path>
@@ -41,9 +46,9 @@
             <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M17.8 6.4a7.2 7.2 0 0 1 0 11.2"></path>
           </svg>
         </button>
-        <button type="button" class="avatar-btn" id="avatar-btn" aria-expanded="false" aria-label="Profil Spiller 1. Bytt profil eller figur">
+        <button type="button" class="avatar-btn" id="avatar-btn" aria-expanded="false" aria-label="Profil Spelar 1. Byt profil eller figur">
           <span class="avatar-face" id="avatar-face">🕹️</span>
-          <span class="avatar-label" id="avatar-label">Spiller 1</span>
+          <span class="avatar-label" id="avatar-label">Spelar 1</span>
         </button>
         <div class="profile-pop" id="profile-pop" hidden></div>
       </div>

@@ -1,5 +1,5 @@
 # Vekepengejakten
 
-Vekepengejakten er en statisk iPad-app for gjøremål og ukepenger. Alt lagres lokalt på enheten, uten sporing.
+Vekepengejakten er ein statisk iPad-app for gjeremål og vekepengar. Alt blir lagra lokalt på eininga, utan sporing.
 
-Appen kan åpnes fra GitHub Pages: https://jta-apps.github.io/Vekepengejakten/
+Appen kan opnast frå GitHub Pages: https://jta-apps.github.io/Vekepengejakten/

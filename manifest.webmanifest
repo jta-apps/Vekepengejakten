@@ -1,8 +1,8 @@
 {
   "name": "Vekepengejakten",
   "short_name": "Vekepengejakten",
-  "description": "Hold styr på gjøremål hjemme og ukepenger.",
-  "lang": "nb",
+  "description": "Hald styr på gjeremål heime og vekepengar.",
+  "lang": "nn",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

@@ -145,7 +145,7 @@
     const render = (error) => {
       openDialog(`
         <h2>${escapeHtml(title)}</h2>
-        <p class="muted">Skriv inn den firesifrede foreldrekoden.</p>
+        <p class="muted">Skriv inn den firesifra foreldrekoden.</p>
         <div class="pin-pad">
           <div class="pin-dots" aria-hidden="true">
             ${[0, 1, 2, 3].map((i) => `<span class="${i < pin.length ? "is-on" : ""}"></span>`).join("")}
@@ -240,7 +240,7 @@
     if (opts.big) {
       const banner = document.createElement("div");
       banner.className = "celebrate-banner";
-      banner.textContent = "Ukepenger overført!";
+      banner.textContent = "Vekepengane er overførte!";
       fxLayer.appendChild(banner);
       window.setTimeout(() => banner.remove(), 1450);
     }
@@ -264,12 +264,12 @@
     const current = profile();
     const face = document.getElementById("avatar-face");
     const label = document.getElementById("avatar-label");
-    const name = (current && current.name) || "Spiller 1";
+    const name = (current && current.name) || "Spelar 1";
     if (face) face.textContent = (current && current.avatar) || core.DEFAULT_AVATAR;
     if (label) label.textContent = name;
     if (avatarBtn) {
       avatarBtn.setAttribute("aria-expanded", ui.profileOpen ? "true" : "false");
-      avatarBtn.setAttribute("aria-label", `Profil ${name}. Bytt profil eller figur`);
+      avatarBtn.setAttribute("aria-label", `Profil ${name}. Byt profil eller figur`);
     }
   }
 
@@ -290,7 +290,7 @@
     }
     const current = profile();
     const switches = state.profiles.length > 1
-      ? `<p class="mini-kicker">Bytt profil</p>
+      ? `<p class="mini-kicker">Byt profil</p>
          <div class="profile-switch">${state.profiles.map((item) => `
            <button type="button" class="profile-choice${item.id === current.id ? " is-on" : ""}" data-switch-profile="${item.id}">
              <span aria-hidden="true">${item.avatar}</span>
@@ -298,19 +298,19 @@
            </button>`).join("")}</div>`
       : "";
     const choices = core.AVATARS.map((avatar) => `
-      <button type="button" class="avatar-choice${avatar === current.avatar ? " is-on" : ""}" data-avatar="${avatar}" aria-label="Velg figur ${avatar}" aria-pressed="${avatar === current.avatar ? "true" : "false"}">${avatar}</button>
+      <button type="button" class="avatar-choice${avatar === current.avatar ? " is-on" : ""}" data-avatar="${avatar}" aria-label="Vel figur ${avatar}" aria-pressed="${avatar === current.avatar ? "true" : "false"}">${avatar}</button>
     `).join("");
     pop.hidden = false;
     pop.innerHTML = `
       ${switches}
       <form class="profile-name-form" id="profile-name-form">
-        <label for="profile-name-input">Navn</label>
+        <label for="profile-name-input">Namn</label>
         <div class="profile-name-row">
           <input id="profile-name-input" name="name" maxlength="24" value="${escapeHtml(profileNameValue())}" autocomplete="off" required>
           <button type="submit" class="soft-btn">Lagre</button>
         </div>
       </form>
-      <p class="mini-kicker">Velg figur</p>
+      <p class="mini-kicker">Vel figur</p>
       <div class="avatar-grid">${choices}</div>
     `;
   }
@@ -328,11 +328,11 @@
     const isCurrent = key === currentWeekInfo().key;
 
     const reminder = unpaid.length
-      ? `<p class="reminder">Tidligere uker har ${unpaidSum} kr til gode (${unpaid.map((item) => `uke ${item.week}`).join(", ")}).</p>`
+      ? `<p class="reminder">Tidlegare veker har ${unpaidSum} kr til gode (${unpaid.map((item) => `veke ${item.week}`).join(", ")}).</p>`
       : "";
 
     const lockNote = status.locked
-      ? `<p class="locked-note">Overført ${escapeHtml(core.formatNbDate(status.transfer.date))} · ${status.transfer.amountKr} kr. Uka er låst.</p>`
+      ? `<p class="locked-note">Overført ${escapeHtml(core.formatNbDate(status.transfer.date))} · ${status.transfer.amountKr} kr. Veka er låst.</p>`
       : "";
 
     const taskHtml = tasks.map((task) => {
@@ -343,16 +343,16 @@
       const price = task.archived ? earned : task.amountKr;
       const atMax = Boolean(task.maxPerWeek && count >= task.maxPerWeek);
       const meta = task.type === "once"
-        ? "Én gang i uka"
+        ? "Éin gong i veka"
         : task.maxPerWeek
-          ? `Flere ganger · ${count} av maks ${task.maxPerWeek}`
-          : "Flere ganger i uka";
+          ? `Fleire gonger · ${count} av maks ${task.maxPerWeek}`
+          : "Fleire gonger i veka";
       const archived = task.archived ? " · arkivert" : "";
       const todayWeekday = new Date().getDay() === 0 ? 7 : new Date().getDay();
       const selectedDays = task.type === "repeat" ? core.selectedWeekdays(state, key, task.id) : null;
       const dayCount = selectedDays ? selectedDays.size : 0;
       const earnBadge = task.type === "repeat" && dayCount >= 1
-        ? `<span class="task-earn">${dayCount} ${dayCount === 1 ? "dag" : "dager"} · ${earned} kr</span>`
+        ? `<span class="task-earn">${dayCount} ${dayCount === 1 ? "dag" : "dagar"} · ${earned} kr</span>`
         : "";
 
       if (task.type === "once") {
@@ -361,7 +361,7 @@
             ${choreIcon(task)}
             <div>
               <h3>${escapeHtml(task.name)}</h3>
-              <p>${meta}${archived}${earned ? ` · ${earned} kr denne uka` : ""}</p>
+              <p>${meta}${archived}${earned ? ` · ${earned} kr denne veka` : ""}</p>
             </div>
             <div class="task-side">
               <div class="price">${money(price)}</div>
@@ -387,7 +387,7 @@
             <p>${meta}${archived}${earnBadge ? ` ${earnBadge}` : ""}</p>
           </div>
           <div class="price">${money(price)}</div>
-          <div class="day-row" role="group" aria-label="Ukedager for ${escapeHtml(task.name)}">${days}</div>
+          <div class="day-row" role="group" aria-label="Vekedagar for ${escapeHtml(task.name)}">${days}</div>
         </article>`;
     }).join("");
 
@@ -399,8 +399,8 @@
       return date ? core.weekdayFromDate(date) : 0;
     }).filter(Boolean)).size;
     const pulse = done.length
-      ? `<p class="pulse-line"><strong>${tasksDone}</strong> ${tasksDone === 1 ? "oppgave" : "oppgaver"}${daysDone ? ` · <strong>${daysDone}</strong> ${daysDone === 1 ? "dag" : "dager"}` : ""}</p>`
-      : `<p class="muted">Ingen kryss ennå</p>`;
+      ? `<p class="pulse-line"><strong>${tasksDone}</strong> ${tasksDone === 1 ? "oppgåve" : "oppgåver"}${daysDone ? ` · <strong>${daysDone}</strong> ${daysDone === 1 ? "dag" : "dagar"}` : ""}</p>`
+      : `<p class="muted">Ingen kryss enno</p>`;
 
     const savings = profile().savings || { name: "", goalKr: 0, savedKr: 0 };
     const progress = core.savingsProgress(savings);
@@ -408,23 +408,23 @@
     const savingsCard = `
       <button type="button" class="panel savings-mini" data-open-savings>
         <span class="mini-kicker">Sparemål</span>
-        <strong>${hasGoal ? escapeHtml(savings.name) : "Velg et mål"}</strong>
+        <strong>${hasGoal ? escapeHtml(savings.name) : "Vel eit mål"}</strong>
         ${hasGoal
           ? `<span class="mini-kr">${coin()}${savings.savedKr} / ${savings.goalKr} kr</span>
              <span class="progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>
-             <span class="muted">${progress.complete ? "Målet er nådd!" : `${progress.percent} % · ${progress.remainingKr} kr igjen`}</span>`
-          : `<span class="muted">Trykk for å legge inn hva du sparer til.</span>`}
+             <span class="muted">${progress.complete ? "Målet er nådd!" : `${progress.percent} % · ${progress.remainingKr} kr att`}</span>`
+          : `<span class="muted">Trykk for å leggje inn kva du sparar til.</span>`}
       </button>`;
 
     main.innerHTML = `
       <section class="week-screen">
         <div class="week-nav">
-          <button type="button" class="nav-btn" data-week-shift="-1" aria-label="Forrige uke">‹</button>
+          <button type="button" class="nav-btn" data-week-shift="-1" aria-label="Førre veke">‹</button>
           <div class="week-title">
             <h2>${escapeHtml(core.formatWeekLabel(ui.week.year, ui.week.week))}</h2>
-            <p>${isCurrent ? "Denne uka" : "Valgt uke"}</p>
+            <p>${isCurrent ? "Denne veka" : "Vald veke"}</p>
           </div>
-          <button type="button" class="nav-btn" data-week-shift="1" aria-label="Neste uke">›</button>
+          <button type="button" class="nav-btn" data-week-shift="1" aria-label="Neste veke">›</button>
         </div>
         <div class="week-layout">
           <aside class="week-side">
@@ -432,17 +432,17 @@
               ${lockNote}
               <div class="summary-row">
                 <div>
-                  <p class="muted">Opptjent denne uka</p>
+                  <p class="muted">Opptent denne veka</p>
                   <p class="amount">${coin()}${status.total} kr</p>
                 </div>
                 <span class="status-pill ${status.locked ? "paid" : "due"}">${status.label}</span>
               </div>
               ${reminder}
               <div class="summary-actions">
-                ${isCurrent ? "" : `<button type="button" class="soft-btn" data-this-week>Denne uka</button>`}
+                ${isCurrent ? "" : `<button type="button" class="soft-btn" data-this-week>Denne veka</button>`}
                 ${status.locked
-                  ? `<button type="button" class="soft-btn" data-unlock>Lås opp uka</button>`
-                  : `<button type="button" class="transfer-btn" data-transfer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Overfør ukepenger</button>`}
+                  ? `<button type="button" class="soft-btn" data-unlock>Lås opp veka</button>`
+                  : `<button type="button" class="transfer-btn" data-transfer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="11" width="12" height="9" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"></rect><path d="M8.5 11V8.2a3.5 3.5 0 0 1 7 0V11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path></svg>Overfør vekepengar</button>`}
               </div>
             </div>
             ${savingsCard}
@@ -510,7 +510,7 @@
         <text x="${cx}" y="${height - 8}" text-anchor="middle" font-size="13" fill="#b7c3e0">${month.shortName}</text>
       `;
     }).join("");
-    return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Opptjent og overført per måned i ${stats.year}">
+    return `<svg class="chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Opptent og overført per månad i ${stats.year}">
       ${guides}${bars}
     </svg>`;
   }
@@ -528,7 +528,7 @@
     const months = shown.map((month) => {
       const top = month.topTasks.length
         ? `<ul class="top-tasks">${month.topTasks.map((task) => topTaskRow(task, false)).join("")}</ul>`
-        : `<p class="muted">Ingen oppgaver registrert.</p>`;
+        : `<p class="muted">Ingen oppgåver registrerte.</p>`;
       return `
         <article class="panel month-card">
           <header>
@@ -536,43 +536,43 @@
             <strong>${money(month.earnedKr)}</strong>
           </header>
           <div class="month-meta">
-            <div><span>Opptjent</span>${month.earnedKr} kr</div>
+            <div><span>Opptent</span>${month.earnedKr} kr</div>
             <div><span>Overført</span>${month.transferredKr} kr</div>
-            <div><span>Oppgaver</span>${month.completedCount}</div>
+            <div><span>Oppgåver</span>${month.completedCount}</div>
           </div>
           ${top}
         </article>`;
     }).join("");
     const emptyToggle = ordered.length > active.length
-      ? `<button type="button" class="quiet-btn" data-empty-months>${ui.showEmptyMonths ? "Skjul tomme måneder" : "Vis tomme måneder"}</button>`
+      ? `<button type="button" class="quiet-btn" data-empty-months>${ui.showEmptyMonths ? "Skjul tomme månader" : "Vis tomme månader"}</button>`
       : "";
     const monthList = shown.length
       ? `${months}${emptyToggle}`
-      : `<p class="muted empty-note">Ingen måneder med aktivitet i ${ui.year}.</p>${emptyToggle}`;
+      : `<p class="muted empty-note">Ingen månader med aktivitet i ${ui.year}.</p>${emptyToggle}`;
 
     const yearTop = stats.topTasks.length
       ? `<ul class="top-tasks">${stats.topTasks.map((task) => topTaskRow(task, true)).join("")}</ul>`
-      : `<p class="muted">Når oppgaver blir gjort, vises de mest vanlige her.</p>`;
+      : `<p class="muted">Når oppgåver blir gjorde, blir dei vanlegaste viste her.</p>`;
 
     main.innerHTML = `
       <section>
         <div class="year-nav">
-          <button type="button" class="nav-btn" data-year-shift="-1" aria-label="Forrige år">‹</button>
+          <button type="button" class="nav-btn" data-year-shift="-1" aria-label="Førre år">‹</button>
           <div class="year-title">
             <h2>Statistikk ${ui.year}</h2>
-            <p>Måned for måned</p>
+            <p>Månad for månad</p>
           </div>
           <button type="button" class="nav-btn" data-year-shift="1" aria-label="Neste år">›</button>
         </div>
         <div class="stat-cards">
-          <article class="panel stat-card"><span class="muted">Opptjent i år</span><strong>${money(stats.totals.earnedKr)}</strong></article>
+          <article class="panel stat-card"><span class="muted">Opptent i år</span><strong>${money(stats.totals.earnedKr)}</strong></article>
           <article class="panel stat-card"><span class="muted">Overført i år</span><strong>${money(stats.totals.transferredKr)}</strong></article>
-          <article class="panel stat-card"><span class="muted">Utførte oppgaver</span><strong>${stats.totals.completedCount}</strong></article>
+          <article class="panel stat-card"><span class="muted">Utførte oppgåver</span><strong>${stats.totals.completedCount}</strong></article>
         </div>
         <div class="stats-grid">
           <article class="panel chart-wrap">
-            <h3>Opptjent per måned</h3>
-            <p class="chart-legend"><span><i class="swatch gold"></i>Opptjent</span><span><i class="swatch teal"></i>Overført</span></p>
+            <h3>Opptent per månad</h3>
+            <p class="chart-legend"><span><i class="swatch gold"></i>Opptent</span><span><i class="swatch teal"></i>Overført</span></p>
             ${chartSvg(stats)}
           </article>
           <article class="panel month-card">
@@ -593,7 +593,7 @@
           <div class="profile-row">
             <span class="profile-face" aria-hidden="true">${item.avatar}</span>
             <form class="rename-form" data-rename-form="${item.id}">
-              <input name="name" maxlength="24" value="${escapeHtml(item.name)}" aria-label="Nytt navn på profilen" required>
+              <input name="name" maxlength="24" value="${escapeHtml(item.name)}" aria-label="Nytt namn på profilen" required>
               <button type="submit" class="soft-btn">Lagre</button>
             </form>
           </div>`;
@@ -603,27 +603,27 @@
           <span class="profile-face" aria-hidden="true">${item.avatar}</span>
           <strong>${escapeHtml(item.name)}</strong>
           <div class="parent-actions">
-            <button type="button" class="soft-btn" data-rename-profile="${item.id}">Endre navn</button>
+            <button type="button" class="soft-btn" data-rename-profile="${item.id}">Endre namn</button>
             <button type="button" class="ghost-btn" data-delete-profile="${item.id}" ${only ? "disabled" : ""}>Slett</button>
           </div>
         </div>`;
     }).join("");
-    const options = state.profiles.map((item) => `<option value="${item.id}">Kopier oppgaver fra ${escapeHtml(item.name)}</option>`).join("");
+    const options = state.profiles.map((item) => `<option value="${item.id}">Kopier oppgåver frå ${escapeHtml(item.name)}</option>`).join("");
     return `
       <article class="panel parent-card">
         <div class="card-head">
-          <h3>Profiler</h3>
+          <h3>Profilar</h3>
           <button type="button" class="soft-btn" data-add-profile>+ Ny profil</button>
         </div>
         ${rows}
         ${ui.showProfileForm ? `
           <form class="form task-form" id="profile-form">
-            <label>Navn
-              <input name="name" maxlength="24" placeholder="For eksempel Lillesøster" required>
+            <label>Namn
+              <input name="name" maxlength="24" placeholder="Til dømes Lillesøster" required>
             </label>
-            <label>Oppgaver
+            <label>Oppgåver
               <select name="source">
-                <option value="default">Standard eksempeloppgaver</option>
+                <option value="default">Standard dømeoppgåver</option>
                 ${options}
               </select>
             </label>
@@ -632,7 +632,7 @@
               <button type="button" class="soft-btn" data-cancel-profile>Avbryt</button>
             </div>
           </form>` : ""}
-        ${state.profiles.length < 2 ? `<p class="muted">Det må alltid finnes minst én profil.</p>` : ""}
+        ${state.profiles.length < 2 ? `<p class="muted">Det må alltid finnast minst éin profil.</p>` : ""}
       </article>`;
   }
 
@@ -641,7 +641,7 @@
     if (!target) return;
     openDialog(`
       <h2>Slette ${escapeHtml(target.name)}?</h2>
-      <p>Oppgaver, ukepenger og sparemål for denne profilen blir borte.</p>
+      <p>Oppgåver, vekepengar og sparemål for denne profilen blir borte.</p>
       <div class="dialog-actions">
         <button type="button" class="soft-btn" data-pin-cancel>Avbryt</button>
         <button type="button" class="danger-btn" data-confirm-delete="${profileId}">Slett profil</button>
@@ -658,7 +658,7 @@
         if (ui.renamingProfileId === profileId) ui.renamingProfileId = null;
         closeOverlay();
         render();
-        showToast("Profilen er slettet");
+        showToast("Profilen er sletta");
         return;
       }
       if (event.target.closest("[data-pin-cancel]") || event.target === overlay) closeOverlay();
@@ -672,25 +672,25 @@
     main.innerHTML = `
       <section class="savings-wrap">
         <article class="panel savings-card">
-          <h3>${hasGoal ? escapeHtml(savings.name) : "Hva sparer du til?"}</h3>
+          <h3>${hasGoal ? escapeHtml(savings.name) : "Kva sparar du til?"}</h3>
           ${hasGoal ? `
             <p class="amount" style="font-size:36px">${coin()}${savings.savedKr} kr</p>
-            <p class="muted">av ${savings.goalKr} kr · ${progress.complete ? "Målet er nådd!" : `${progress.remainingKr} kr igjen`}</p>
+            <p class="muted">av ${savings.goalKr} kr · ${progress.complete ? "Målet er nådd!" : `${progress.remainingKr} kr att`}</p>
             <div class="progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></div>
             <p class="muted" style="margin-top:8px">${progress.percent} % av målet</p>
-          ` : `<p class="muted">Legg inn et mål, så følger vi med på fremdriften.</p>`}
+          ` : `<p class="muted">Legg inn eit mål, så følgjer vi med på framdrifta.</p>`}
         </article>
         <article class="panel savings-card">
           <h3>Oppdater sparemålet</h3>
           <form class="form" id="savings-form">
-            <label>Jeg sparer til
-              <input name="name" maxlength="40" value="${escapeHtml(savings.name)}" placeholder="For eksempel ny sykkel">
+            <label>Eg sparar til
+              <input name="name" maxlength="40" value="${escapeHtml(savings.name)}" placeholder="Til dømes ny sykkel">
             </label>
             <div class="form-row">
               <label>Målbeløp (kr)
                 <input name="goalKr" inputmode="numeric" value="${savings.goalKr || ""}" placeholder="800">
               </label>
-              <label>Allerede spart (kr)
+              <label>Allereie spart (kr)
                 <input name="savedKr" inputmode="numeric" value="${savings.savedKr || 0}">
               </label>
             </div>
@@ -709,7 +709,7 @@
       <button type="button" class="icon-choice${icon.id === selected ? " is-on" : ""}" data-pick-icon="${icon.id}" aria-label="${escapeHtml(icon.label)}" style="--badge:${icon.color};--glow:${icon.glow}">${icon.svg}</button>
     `).join("");
     const keepEmoji = !selected && current.emoji
-      ? `<button type="button" class="icon-choice is-on emoji-fallback" data-pick-icon="" aria-label="Behold ${escapeHtml(current.emoji)}">${escapeHtml(current.emoji)}</button>`
+      ? `<button type="button" class="icon-choice is-on emoji-fallback" data-pick-icon="" aria-label="Behald ${escapeHtml(current.emoji)}">${escapeHtml(current.emoji)}</button>`
       : "";
     return `
       <div class="icon-picker-wrap">
@@ -723,7 +723,7 @@
   function taskFormFields(task) {
     const current = task || { name: "", icon: "star", emoji: "⭐", amountKr: 10, type: "once", maxPerWeek: "" };
     return `
-      <label>Navn
+      <label>Namn
         <input name="name" maxlength="40" value="${escapeHtml(current.name)}" required>
       </label>
       ${iconPicker(current)}
@@ -732,12 +732,12 @@
       </label>
       <label>Type
         <select name="type">
-          <option value="once" ${current.type === "once" ? "selected" : ""}>Én gang i uka</option>
-          <option value="repeat" ${current.type === "repeat" ? "selected" : ""}>Flere ganger i uka</option>
+          <option value="once" ${current.type === "once" ? "selected" : ""}>Éin gong i veka</option>
+          <option value="repeat" ${current.type === "repeat" ? "selected" : ""}>Fleire gonger i veka</option>
         </select>
       </label>
-      <label>Maks antall per uke (valgfritt)
-        <input name="maxPerWeek" inputmode="numeric" value="${current.maxPerWeek || ""}" placeholder="Ingen grense">
+      <label>Maks tal per veke (valfritt)
+        <input name="maxPerWeek" inputmode="numeric" value="${current.maxPerWeek || ""}" placeholder="Inga grense">
       </label>
     `;
   }
@@ -747,9 +747,9 @@
       main.innerHTML = `
         <section class="panel savings-card">
           <h2>Foreldremodus</h2>
-          <p>Her kan en voksen legge til og endre oppgaver, bytte kode og ta sikkerhetskopi.</p>
-          <p class="muted">Standardkoden er <strong>1234</strong>. Bytt den etter første gangs bruk.</p>
-          <button type="button" class="primary-btn" data-parent-unlock>Åpne med kode</button>
+          <p>Her kan ein vaksen leggje til og endre oppgåver, byte kode og ta sikkerheitskopi.</p>
+          <p class="muted">Standardkoden er <strong>1234</strong>. Byt han etter første gongs bruk.</p>
+          <button type="button" class="primary-btn" data-parent-unlock>Opne med kode</button>
         </section>
       `;
       return;
@@ -765,7 +765,7 @@
         ${choreIcon(task)}
         <div>
           <strong>${escapeHtml(task.name)}</strong>
-          <p class="muted">${task.amountKr} kr · ${task.type === "once" ? "én gang i uka" : "flere ganger"}${task.maxPerWeek ? ` · maks ${task.maxPerWeek}` : ""}${task.archived ? " · skjult" : ""}</p>
+          <p class="muted">${task.amountKr} kr · ${task.type === "once" ? "éin gong i veka" : "fleire gonger"}${task.maxPerWeek ? ` · maks ${task.maxPerWeek}` : ""}${task.archived ? " · skjult" : ""}</p>
         </div>
         <div class="parent-actions">
           <button type="button" class="soft-btn" data-edit-task="${task.id}">Endre</button>
@@ -779,23 +779,23 @@
         <div class="summary-row parent-intro">
           <div>
             <h2 class="section-title">Foreldremodus</h2>
-            <p class="muted">Endringer i pris eller skjulte oppgaver påvirker ikke tidligere uker.</p>
+            <p class="muted">Endringar i pris eller skjulte oppgåver påverkar ikkje tidlegare veker.</p>
           </div>
           <button type="button" class="soft-btn" data-parent-lock>Lås</button>
         </div>
         <div class="parent-layout">
           <article class="panel parent-card">
             <div class="card-head">
-              <h3>Oppgaver · ${escapeHtml(profile().name)}</h3>
-              <button type="button" class="soft-btn" data-add-task>+ Ny oppgave</button>
+              <h3>Oppgåver · ${escapeHtml(profile().name)}</h3>
+              <button type="button" class="soft-btn" data-add-task>+ Ny oppgåve</button>
             </div>
             ${ui.showTaskForm ? `
               <form class="form task-form" id="task-form">
-                <h3>${ui.editingTaskId ? "Endre oppgave" : "Ny oppgave"}</h3>
+                <h3>${ui.editingTaskId ? "Endre oppgåve" : "Ny oppgåve"}</h3>
                 ${taskFormFields(ui.editingTaskId ? core.findTask(state, ui.editingTaskId) : null)}
                 <p class="error" id="task-error" hidden></p>
                 <div class="parent-actions">
-                  <button type="submit" class="primary-btn">${ui.editingTaskId ? "Lagre endringer" : "Legg til oppgave"}</button>
+                  <button type="submit" class="primary-btn">${ui.editingTaskId ? "Lagre endringar" : "Legg til oppgåve"}</button>
                   <button type="button" class="soft-btn" data-cancel-edit>Avbryt</button>
                 </div>
               </form>` : ""}
@@ -805,21 +805,21 @@
             ${profileCard()}
             <article class="panel parent-card">
               <h3>Foreldrekode</h3>
-              <p>Koden brukes når ukepenger overføres, når en uke låses opp, og for å åpne denne siden. Standardkode er 1234.</p>
+              <p>Koden blir brukt når vekepengar blir overførte, når ei veke blir låst opp, og for å opne denne sida. Standardkode er 1234.</p>
               <form class="form" id="pin-form">
-                <label>Nåværende kode
+                <label>Noverande kode
                   <input name="currentPin" inputmode="numeric" maxlength="4" autocomplete="off">
                 </label>
-                <label>Ny firesifret kode
+                <label>Ny firesifra kode
                   <input name="newPin" inputmode="numeric" maxlength="4" autocomplete="off">
                 </label>
                 <p class="error" id="pin-error" hidden></p>
-                <button type="submit" class="primary-btn">Bytt kode</button>
+                <button type="submit" class="primary-btn">Byt kode</button>
               </form>
             </article>
             <article class="panel parent-card">
-              <h3>Sikkerhetskopi</h3>
-              <p>Last ned all data som JSON, eller gjenopprett fra en tidligere fil. Dette erstatter dataene på denne enheten.</p>
+              <h3>Sikkerheitskopi</h3>
+              <p>Last ned all data som JSON, eller gjenopprett frå ei tidlegare fil. Dette erstattar dataa på denne eininga.</p>
               <div class="parent-actions">
                 <button type="button" class="primary-btn" data-export>Eksporter JSON</button>
                 <button type="button" class="soft-btn" data-import>Importer JSON</button>
@@ -939,7 +939,7 @@
       handleWeekAction(
         result,
         task.id,
-        result.checked ? `+${result.amountKr} kr · ${task.name}` : `${task.name} er ikke lenger krysset av`,
+        result.checked ? `+${result.amountKr} kr · ${task.name}` : `${task.name} er ikkje lenger kryssa av`,
         result.checked ? { text: `+${result.amountKr} kr`, sound: "pling" } : null,
         event
       );
@@ -955,7 +955,7 @@
         result,
         taskId,
         result.ok
-          ? (result.on ? `+${result.amountKr} kr · ${task.name} ${dayName}` : `${task.name} er fjernet ${dayName}`)
+          ? (result.on ? `+${result.amountKr} kr · ${task.name} ${dayName}` : `${task.name} er fjerna ${dayName}`)
           : "",
         result.ok && result.on ? { text: `+${result.amountKr} kr`, sound: "pling" } : null,
         event
@@ -979,7 +979,7 @@
       return;
     }
     if (event.target.closest("[data-unlock]")) {
-      askPin("Lås opp uka", (pin) => {
+      askPin("Lås opp veka", (pin) => {
         const result = core.unlockWeek(state, ui.week.key, pin);
         if (!result.ok) {
           showToast(result.error);
@@ -987,7 +987,7 @@
         }
         persist();
         render();
-        showToast("Uka er åpen igjen");
+        showToast("Veka er open igjen");
       });
       return;
     }
@@ -1036,7 +1036,7 @@
       core.archiveTask(state, task.id, hide);
       persist();
       render();
-      showToast(hide ? "Oppgaven er skjult" : "Oppgaven vises igjen");
+      showToast(hide ? "Oppgåva er skjult" : "Oppgåva blir vist igjen");
       return;
     }
     const moveBtn = event.target.closest("[data-move-task]");
@@ -1055,10 +1055,10 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `vekepengejakten-sikkerhetskopi-${core.toDateKey(new Date())}.json`;
+      link.download = `vekepengejakten-sikkerheitskopi-${core.toDateKey(new Date())}.json`;
       link.click();
       URL.revokeObjectURL(url);
-      showToast("Sikkerhetskopi lastet ned");
+      showToast("Sikkerheitskopien er lasta ned");
       return;
     }
     if (event.target.closest("[data-import]")) {
@@ -1082,7 +1082,7 @@
       ui.editingTaskId = null;
       ui.showTaskForm = false;
       render();
-      showToast("Sikkerhetskopi er gjenopprettet");
+      showToast("Sikkerheitskopien er gjenoppretta");
     };
     reader.readAsText(file);
   });
@@ -1104,7 +1104,7 @@
       }
       persist();
       render();
-      showToast("Sparemålet er lagret");
+      showToast("Sparemålet er lagra");
       return;
     }
     if (event.target.id === "profile-form") {
@@ -1117,7 +1117,7 @@
       persist();
       ui.showProfileForm = false;
       render();
-      showToast(`${result.profile.name} er lagt til`);
+      showToast(`${result.profile.name} er lagd til`);
       return;
     }
     const renameForm = event.target.closest("[data-rename-form]");
@@ -1131,7 +1131,7 @@
       persist();
       ui.renamingProfileId = null;
       render();
-      showToast("Navnet er lagret");
+      showToast("Namnet er lagra");
       return;
     }
     if (event.target.id === "task-form") {
@@ -1157,7 +1157,7 @@
       ui.editingTaskId = null;
       ui.showTaskForm = false;
       render();
-      showToast("Oppgaven er lagret");
+      showToast("Oppgåva er lagra");
       return;
     }
     if (event.target.id === "pin-form") {
@@ -1171,7 +1171,7 @@
       }
       persist();
       render();
-      showToast("Foreldrekoden er endret");
+      showToast("Foreldrekoden er endra");
     }
   });
 
@@ -1202,7 +1202,7 @@
     if (!result.ok) return;
     persist();
     render();
-    showToast("Figuren er lagret");
+    showToast("Figuren er lagra");
   });
   document.getElementById("profile-pop").addEventListener("input", (event) => {
     if (event.target && event.target.id === "profile-name-input") {
@@ -1222,7 +1222,7 @@
     persist();
     ui.profileNameDraft = null;
     render();
-    showToast("Navnet er lagret");
+      showToast("Namnet er lagra");
   });
   document.addEventListener("click", (event) => {
     if (!ui.profileOpen) return;

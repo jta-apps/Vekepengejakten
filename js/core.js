@@ -1,6 +1,6 @@
 /**
  * Vekepengejakten – kjernelogikk.
- * Fungerer både i nettleser (window.UkepengeCore) og i Node (module.exports).
+ * Fungerer både i nettlesaren (window.UkepengeCore) og i Node (module.exports).
  */
 (function (root, factory) {
   const api = factory();
@@ -22,7 +22,7 @@
   const AVATARS = ["🕹️", "🦊", "🚀", "⚡", "🐉", "🤖", "⚽", "🛡️", "🦖", "🦈", "🐼", "🦁", "👾", "🏆", "🚲", "🌟"];
   const DEFAULT_AVATAR = AVATARS[0];
   const WEEKDAY_LABELS = ["M", "T", "O", "T", "F", "L", "S"];
-  const WEEKDAY_NAMES = ["mandag", "tirsdag", "onsdag", "torsdag", "fredag", "lørdag", "søndag"];
+  const WEEKDAY_NAMES = ["måndag", "tysdag", "onsdag", "torsdag", "fredag", "laurdag", "sundag"];
 
   const MONTHS_SHORT = [
     "jan", "feb", "mar", "apr", "mai", "jun",
@@ -33,11 +33,13 @@
     "juli", "august", "september", "oktober", "november", "desember",
   ];
 
-  const DEFAULT_PROFILE_NAME = "Spiller 1";
+  const DEFAULT_PROFILE_NAME = "Spelar 1";
+  const LEGACY_BIKE_TASK = "Sykle eller gå til/fra skulen";
+  const NYNORSK_BIKE_TASK = "Sykle eller gå til/frå skulen";
   const DEFAULT_TASKS = [
     { name: "Rydde rommet", icon: "bed", amountKr: 20, type: "once" },
     { name: "Tømme sekken", icon: "backpack", amountKr: 2, type: "repeat" },
-    { name: "Sykle eller gå til/fra skulen", icon: "bike", amountKr: 5, type: "repeat" },
+    { name: "Sykle eller gå til/frå skulen", icon: "bike", amountKr: 5, type: "repeat" },
     { name: "Lese minst 15 min", icon: "book", amountKr: 10, type: "repeat" },
     { name: "Gå ut med søpla", icon: "trash", amountKr: 5, type: "repeat" },
     { name: "Dekke på bordet", icon: "table", amountKr: 5, type: "repeat" },
@@ -149,7 +151,7 @@
   }
 
   function formatWeekLabel(year, week) {
-    return `Uke ${week} · ${formatWeekRange(year, week)}`;
+    return `Veke ${week} · ${formatWeekRange(year, week)}`;
   }
 
   function formatKr(amount) {
@@ -197,9 +199,13 @@
     return emoji || "⭐";
   }
 
+  function migrateLegacyTaskTitle(name) {
+    return name === LEGACY_BIKE_TASK ? NYNORSK_BIKE_TASK : name;
+  }
+
   function sanitizeTask(raw, fallbackId) {
     if (!raw || typeof raw !== "object") return null;
-    const name = String(raw.name || "").trim();
+    const name = migrateLegacyTaskTitle(String(raw.name || "").trim());
     const amountKr = normalizeAmount(raw.amountKr);
     const type = raw.type === "repeat" ? "repeat" : raw.type === "once" ? "once" : null;
     if (!name || amountKr === null || !type) return null;
@@ -276,7 +282,7 @@
     const date = parseDateKey(raw.date);
     const amountKr = normalizeAmount(raw.amountKr);
     const taskId = String(raw.taskId || "").trim();
-    const name = String(raw.name || "").trim();
+    const name = migrateLegacyTaskTitle(String(raw.name || "").trim());
     if (!week || !date || amountKr === null || !taskId || !name) return null;
     const dateKey = toDateKey(date);
     const weekday = resolveWeekday(week.key, dateKey, raw.weekday);
@@ -352,7 +358,7 @@
   }
 
   function setAvatar(state, avatar) {
-    if (!AVATARS.includes(avatar)) return { ok: false, error: "Velg en av figurene." };
+    if (!AVATARS.includes(avatar)) return { ok: false, error: "Vel ein av figurane." };
     activeProfile(state).avatar = avatar;
     return { ok: true, avatar };
   }
@@ -444,14 +450,14 @@
 
   function toggleWeekday(state, key, taskId, weekday) {
     const day = Number(weekday);
-    if (day < 1 || day > 7) return { ok: false, error: "Ugyldig ukedag." };
+    if (day < 1 || day > 7) return { ok: false, error: "Ugyldig vekedag." };
     const locked = assertUnlocked(state, key);
     if (locked) return locked;
     const parsed = parseWeekKey(key);
-    if (!parsed) return { ok: false, error: "Ugyldig uke." };
+    if (!parsed) return { ok: false, error: "Ugyldig veke." };
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
-    if (task.type !== "repeat") return { ok: false, error: "Oppgaven krysses av per uke, ikke per dag." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
+    if (task.type !== "repeat") return { ok: false, error: "Oppgåva blir kryssa av per veke, ikkje per dag." };
 
     const existing = completionsForTaskWeek(state, key, taskId).filter((item) => item.weekday === day);
     if (existing.length) {
@@ -459,11 +465,11 @@
       activeProfile(state).completions = activeProfile(state).completions.filter((item) => !ids.has(item.id));
       return { ok: true, on: false, weekday: day, amountKr: existing[existing.length - 1].amountKr };
     }
-    if (task.archived) return { ok: false, error: "Oppgaven er arkivert." };
+    if (task.archived) return { ok: false, error: "Oppgåva er arkivert." };
 
     const count = countForTask(state, key, taskId);
     if (task.maxPerWeek && count >= task.maxPerWeek) {
-      return { ok: false, error: `Maks ${task.maxPerWeek} ganger denne uka.` };
+      return { ok: false, error: `Maks ${task.maxPerWeek} gonger denne veka.` };
     }
 
     const completion = snapshotFromTask(task, key, dateForWeekday(parsed.year, parsed.week, day), day);
@@ -473,7 +479,7 @@
 
   function assertUnlocked(state, key) {
     if (isWeekLocked(state, key)) {
-      return { ok: false, error: "Uka er låst fordi ukepengene er overført." };
+      return { ok: false, error: "Veka er låst fordi vekepengane er overførte." };
     }
     return null;
   }
@@ -482,8 +488,8 @@
     const locked = assertUnlocked(state, key);
     if (locked) return locked;
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
-    if (task.type !== "once") return { ok: false, error: "Oppgaven krysses ikke av på denne måten." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
+    if (task.type !== "once") return { ok: false, error: "Oppgåva blir ikkje kryssa av på denne måten." };
 
     const existing = completionsForTaskWeek(state, key, taskId);
     if (existing.length) {
@@ -491,7 +497,7 @@
       activeProfile(state).completions = activeProfile(state).completions.filter((item) => !ids.has(item.id));
       return { ok: true, checked: false, amountKr: existing[0].amountKr };
     }
-    if (task.archived) return { ok: false, error: "Oppgaven er arkivert." };
+    if (task.archived) return { ok: false, error: "Oppgåva er arkivert." };
 
     const date = now instanceof Date ? now : new Date();
     const completion = snapshotFromTask(task, key, date);
@@ -503,13 +509,13 @@
     const locked = assertUnlocked(state, key);
     if (locked) return locked;
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
-    if (task.type !== "repeat") return { ok: false, error: "Oppgaven telles ikke på denne måten." };
-    if (task.archived) return { ok: false, error: "Oppgaven er arkivert." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
+    if (task.type !== "repeat") return { ok: false, error: "Oppgåva blir ikkje tald på denne måten." };
+    if (task.archived) return { ok: false, error: "Oppgåva er arkivert." };
 
     const count = countForTask(state, key, taskId);
     if (task.maxPerWeek && count >= task.maxPerWeek) {
-      return { ok: false, error: `Maks ${task.maxPerWeek} ganger denne uka.` };
+      return { ok: false, error: `Maks ${task.maxPerWeek} gonger denne veka.` };
     }
 
     const date = now instanceof Date ? now : new Date();
@@ -522,11 +528,11 @@
     const locked = assertUnlocked(state, key);
     if (locked) return locked;
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
-    if (task.type !== "repeat") return { ok: false, error: "Oppgaven telles ikke på denne måten." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
+    if (task.type !== "repeat") return { ok: false, error: "Oppgåva blir ikkje tald på denne måten." };
 
     const existing = completionsForTaskWeek(state, key, taskId);
-    if (!existing.length) return { ok: false, error: "Ingen registreringer å trekke fra." };
+    if (!existing.length) return { ok: false, error: "Ingen registreringar å trekkje frå." };
 
     const last = existing[existing.length - 1];
     activeProfile(state).completions = activeProfile(state).completions.filter((item) => item.id !== last.id);
@@ -538,9 +544,9 @@
   }
 
   function transferWeek(state, key, pin, now) {
-    if (!parseWeekKey(key)) return { ok: false, error: "Ugyldig uke." };
+    if (!parseWeekKey(key)) return { ok: false, error: "Ugyldig veke." };
     if (!verifyPin(state, pin)) return { ok: false, error: "Feil foreldrekode." };
-    if (isWeekLocked(state, key)) return { ok: false, error: "Uka er allerede overført." };
+    if (isWeekLocked(state, key)) return { ok: false, error: "Veka er allereie overført." };
 
     const date = now instanceof Date ? now : new Date();
     const amountKr = weekTotal(state, key);
@@ -556,7 +562,7 @@
 
   function unlockWeek(state, key, pin) {
     if (!verifyPin(state, pin)) return { ok: false, error: "Feil foreldrekode." };
-    if (!isWeekLocked(state, key)) return { ok: false, error: "Uka er ikke låst." };
+    if (!isWeekLocked(state, key)) return { ok: false, error: "Veka er ikkje låst." };
     const previous = activeProfile(state).transfers[key];
     delete activeProfile(state).transfers[key];
     return { ok: true, previous };
@@ -614,7 +620,7 @@
 
   function rankTasks(counts) {
     return Object.values(counts)
-      .sort((a, b) => b.count - a.count || b.amountKr - a.amountKr || a.name.localeCompare(b.name, "nb"))
+      .sort((a, b) => b.count - a.count || b.amountKr - a.amountKr || a.name.localeCompare(b.name, "nn"))
       .slice(0, 5);
   }
 
@@ -700,9 +706,9 @@
     const name = String((input && input.name) || "").trim();
     const amountKr = normalizeAmount(input && input.amountKr);
     const type = input && input.type === "repeat" ? "repeat" : input && input.type === "once" ? "once" : null;
-    if (!name) return { ok: false, error: "Skriv inn et navn på oppgaven." };
-    if (amountKr === null) return { ok: false, error: "Beløpet må være 0 kr eller mer." };
-    if (!type) return { ok: false, error: "Velg om oppgaven gjøres én gang eller flere ganger." };
+    if (!name) return { ok: false, error: "Skriv inn eit namn på oppgåva." };
+    if (amountKr === null) return { ok: false, error: "Beløpet må vere 0 kr eller meir." };
+    if (!type) return { ok: false, error: "Vel om oppgåva skal gjerast éin gong eller fleire gonger." };
     const icon = resolvedIconId(input || {});
     return {
       ok: true,
@@ -731,7 +737,7 @@
 
   function updateTask(state, taskId, input) {
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
     const valid = validateTaskInput(input);
     if (!valid.ok) return valid;
     task.name = valid.task.name;
@@ -745,7 +751,7 @@
 
   function archiveTask(state, taskId, archived) {
     const task = findTask(state, taskId);
-    if (!task) return { ok: false, error: "Fant ikke oppgaven." };
+    if (!task) return { ok: false, error: "Fann ikkje oppgåva." };
     task.archived = archived !== false;
     return { ok: true, task };
   }
@@ -753,12 +759,12 @@
   function moveTask(state, taskId, delta) {
     const tasks = (activeProfile(state) && activeProfile(state).tasks) || [];
     const index = tasks.findIndex((task) => task.id === taskId);
-    if (index < 0) return { ok: false, error: "Fant ikke oppgaven." };
+    if (index < 0) return { ok: false, error: "Fann ikkje oppgåva." };
     const step = Number(delta);
     if (step !== -1 && step !== 1) return { ok: false, error: "Ugyldig flytting." };
     const next = index + step;
     if (next < 0 || next >= tasks.length) {
-      return { ok: false, error: "Oppgaven kan ikke flyttes lenger." };
+      return { ok: false, error: "Oppgåva kan ikkje flyttast lenger." };
     }
     const [task] = tasks.splice(index, 1);
     tasks.splice(next, 0, task);
@@ -766,29 +772,29 @@
   }
 
   function changePin(state, currentPin, newPin) {
-    if (!verifyPin(state, currentPin)) return { ok: false, error: "Feil nåværende kode." };
-    if (!isValidPin(newPin)) return { ok: false, error: "Ny kode må være fire siffer." };
+    if (!verifyPin(state, currentPin)) return { ok: false, error: "Feil noverande kode." };
+    if (!isValidPin(newPin)) return { ok: false, error: "Ny kode må vere fire siffer." };
     state.pin = String(newPin);
     return { ok: true };
   }
 
   function switchProfile(state, profileId) {
     const profile = state.profiles.find((item) => item.id === profileId);
-    if (!profile) return { ok: false, error: "Fant ikke profilen." };
+    if (!profile) return { ok: false, error: "Fann ikkje profilen." };
     state.activeProfileId = profile.id;
     return { ok: true, profile };
   }
 
   function addProfile(state, input) {
     const name = String((input && input.name) || "").trim().slice(0, 24);
-    if (!name) return { ok: false, error: "Skriv inn et navn." };
+    if (!name) return { ok: false, error: "Skriv inn eit namn." };
     const source = String((input && (input.source || input.copyFromId)) || "default");
     let tasks;
     if (source === "default") {
       tasks = defaultTasks();
     } else {
       const from = state.profiles.find((profile) => profile.id === source);
-      if (!from) return { ok: false, error: "Fant ikke profilen du vil kopiere fra." };
+      if (!from) return { ok: false, error: "Fann ikkje profilen du vil kopiere frå." };
       tasks = from.tasks.map((task) => sanitizeTask({ ...task, id: newId("task") })).filter(Boolean);
     }
     const profile = createProfile({ name, tasks, avatar: DEFAULT_AVATAR, completions: [], transfers: {}, savings: emptySavings() });
@@ -799,18 +805,18 @@
   function renameProfile(state, profileId, name) {
     const profile = state.profiles.find((item) => item.id === profileId);
     const next = String(name || "").trim().slice(0, 24);
-    if (!profile) return { ok: false, error: "Fant ikke profilen." };
-    if (!next) return { ok: false, error: "Skriv inn et navn." };
+    if (!profile) return { ok: false, error: "Fann ikkje profilen." };
+    if (!next) return { ok: false, error: "Skriv inn eit namn." };
     profile.name = next;
     return { ok: true, profile };
   }
 
   function deleteProfile(state, profileId) {
     if (!state.profiles || state.profiles.length < 2) {
-      return { ok: false, error: "Det må finnes minst én profil." };
+      return { ok: false, error: "Det må finnast minst éin profil." };
     }
     const index = state.profiles.findIndex((profile) => profile.id === profileId);
-    if (index < 0) return { ok: false, error: "Fant ikke profilen." };
+    if (index < 0) return { ok: false, error: "Fann ikkje profilen." };
     const [removed] = state.profiles.splice(index, 1);
     if (state.activeProfileId === removed.id) state.activeProfileId = state.profiles[0].id;
     return { ok: true };
@@ -820,9 +826,9 @@
     const name = String((input && input.name) || "").trim();
     const goalKr = normalizeAmount(input && input.goalKr);
     const savedKr = normalizeAmount(input && input.savedKr);
-    if (!name) return { ok: false, error: "Skriv inn hva du sparer til." };
-    if (goalKr === null || goalKr < 1) return { ok: false, error: "Målbeløpet må være minst 1 kr." };
-    if (savedKr === null) return { ok: false, error: "Oppspart beløp må være 0 kr eller mer." };
+    if (!name) return { ok: false, error: "Skriv inn kva du sparar til." };
+    if (goalKr === null || goalKr < 1) return { ok: false, error: "Målbeløpet må vere minst 1 kr." };
+    if (savedKr === null) return { ok: false, error: "Oppspart beløp må vere 0 kr eller meir." };
     activeProfile(state).savings = { name, goalKr, savedKr };
     return { ok: true, savings: activeProfile(state).savings, progress: savingsProgress(activeProfile(state).savings) };
   }
@@ -862,18 +868,18 @@
       try {
         parsed = JSON.parse(raw);
       } catch (err) {
-        return { ok: false, error: "Filen er ikke gyldig JSON." };
+        return { ok: false, error: "Fila er ikkje gyldig JSON." };
       }
     }
     if (!parsed || typeof parsed !== "object") {
-      return { ok: false, error: "Filen inneholder ikke en sikkerhetskopi." };
+      return { ok: false, error: "Fila inneheld ikkje ein sikkerheitskopi." };
     }
 
     const data = (parsed.app === BACKUP_APP || parsed.app === LEGACY_BACKUP_APP) && parsed.data ? parsed.data : parsed;
     const hasProfiles = data && Array.isArray(data.profiles);
     const hasTasks = data && Array.isArray(data.tasks);
     if (!data || typeof data !== "object" || (!hasProfiles && !hasTasks)) {
-      return { ok: false, error: "Filen ser ikke ut som en Vekepengejakten-sikkerhetskopi." };
+      return { ok: false, error: "Fila ser ikkje ut som ein Vekepengejakten-sikkerheitskopi." };
     }
 
     return { ok: true, state: normalizeState(data) };
@@ -900,7 +906,9 @@
     try {
       const raw = storage.getItem(STORAGE_KEY);
       if (!raw) return createDefaultState();
-      return normalizeState(JSON.parse(raw));
+      const state = normalizeState(JSON.parse(raw));
+      if (raw.indexOf(LEGACY_BIKE_TASK) !== -1) saveState(storage, state);
+      return state;
     } catch (err) {
       return createDefaultState();
     }
