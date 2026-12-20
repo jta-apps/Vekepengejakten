@@ -1,5 +1,5 @@
 /**
- * Dempede spillikoner for gjøremål. Ingen eksterne bilder.
+ * Dempa spelikon for gjeremål. Ingen eksterne bilete.
  */
 (function (root, factory) {
   const api = factory();
@@ -54,7 +54,7 @@
     },
     {
       id: "vacuum",
-      label: "Støvsuger",
+      label: "Støvsugar",
       emoji: "🧹",
       color: "#a898b8",
       glow: "transparent",

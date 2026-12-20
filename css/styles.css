@@ -25,6 +25,7 @@
   --tap: 52px;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --standalone-top: 0px;
 }
 
 * { box-sizing: border-box; }
@@ -1326,6 +1327,27 @@ img { display: block; }
   .order-btn { width: 36px; min-height: 28px; font-size: 16px; }
   .profile-pop { max-height: calc(100dvh - 78px); }
   .avatar-choice { height: 48px; font-size: 26px; border-radius: 14px; }
+}
+
+@media (display-mode: standalone) {
+  :root {
+    --standalone-top: max(env(safe-area-inset-top, 0px), 30px);
+  }
+  .topbar {
+    padding-top: calc(var(--standalone-top) + 6px);
+  }
+}
+
+html.is-standalone {
+  --standalone-top: max(env(safe-area-inset-top, 0px), 30px);
+}
+
+html.is-standalone .topbar {
+  padding-top: calc(var(--standalone-top) + 6px);
+}
+
+html.is-standalone .overlay {
+  padding-top: calc(var(--standalone-top) + 20px);
 }
 
 @media (max-width: 760px) {
