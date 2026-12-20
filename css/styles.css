@@ -5,7 +5,7 @@
   --paper: #161e36;
   --paper-2: #1d2744;
   --ink: #f4f7ff;
-  --muted: #b7c3e0;
+  --muted: #c4d2ea;
   --line: rgba(130, 160, 230, 0.22);
   --glow: rgba(120, 150, 255, 0.08);
   --gold: #ffd15a;
@@ -14,7 +14,7 @@
   --neon: #8fbfb0;
   --neon-deep: #5d8a7c;
   --teal: #9aabc8;
-  --kicker: #9aabc8;
+  --kicker: #c4d2ea;
   --icon-bg: #12192e;
   --icon-line: rgba(154, 171, 200, 0.24);
   --purple: #8b7cff;
@@ -101,6 +101,7 @@ img { display: block; }
   margin: 0;
   color: var(--kicker);
   font-size: 13px;
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -343,6 +344,7 @@ img { display: block; }
 .week-title p, .year-title p, .muted {
   margin: 2px 0 0;
   color: var(--muted);
+  font-weight: 600;
 }
 
 .ghost-btn, .soft-btn {
@@ -588,6 +590,7 @@ img { display: block; }
   margin: 2px 0 0;
   color: var(--muted);
   font-size: 15px;
+  font-weight: 600;
 }
 
 .task-earn {
