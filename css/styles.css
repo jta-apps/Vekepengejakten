@@ -1334,7 +1334,7 @@ img { display: block; }
 
 @media (display-mode: standalone) {
   :root {
-    --standalone-top: max(env(safe-area-inset-top, 0px), 30px);
+    --standalone-top: max(env(safe-area-inset-top, 0px), 42px);
   }
   .topbar {
     padding-top: calc(var(--standalone-top) + 6px);
@@ -1342,7 +1342,7 @@ img { display: block; }
 }
 
 html.is-standalone {
-  --standalone-top: max(env(safe-area-inset-top, 0px), 30px);
+  --standalone-top: max(env(safe-area-inset-top, 0px), 42px);
 }
 
 html.is-standalone .topbar {
